@@ -11,7 +11,7 @@
 
 17-second banner, all `ex02`, 16 ODE steps, cfg 2.5: `whisper` → `default` → `sad` → `default` (length-scale 1.15).
 
-https://github.com/user-attachments/assets/c56ebc22-63e3-4ca8-be9a-57c5239a9591
+https://github.com/user-attachments/assets/5639738f-daa1-4c3c-87f7-38c0b6a202a5
 
 ## Setup
 
