@@ -20,7 +20,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Download the `v1.0` checkpoints from [Releases](https://github.com/Banshal-Yadav/nirvox-tts/releases):
+Get the `v1.0` checkpoints from Hugging Face:
+
+```powershell
+hf download Bansal123/nirvox-tts --local-dir .
+```
+
+Or from [Releases](https://github.com/Banshal-Yadav/nirvox-tts/releases):
 - `checkpoints/acoustic/best_acoustic_ema_bf16.pt`
 - `checkpoints/mel2f0/frozen_m2a_mel2f0_fp16.pt`
 - `checkpoints/vocoder/frozen_m1_wavehax_fp16.pt`
