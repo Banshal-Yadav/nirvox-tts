@@ -7,6 +7,12 @@
 - **Wavehax** (`0.65M`, `1.33 MB` FP16): 2D ConvNeXt 24 kHz vocoder.
 - **Total:** `17,517,935` params / `35.15 MB`.
 
+## Hear it
+
+17-second banner, all `ex02`, 16 ODE steps, cfg 2.5: `whisper` → `default` → `sad` → `default` (length-scale 1.15).
+
+https://github.com/user-attachments/assets/REPLACE_WITH_UPLOADED_VIDEO_ID
+
 ## Setup
 
 ```powershell
