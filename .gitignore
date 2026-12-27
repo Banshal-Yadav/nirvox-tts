@@ -1,0 +1,37 @@
+# Python & venv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Checkpoints & weights
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Generated audio & eval sessions
+outputs/
+output/
+eval_ab/
+*.wav
+*.flac
+*.mp3
+
+# Dataset binaries, raw audio, features, manifests, large local lexicon
+data/wav24k/
+data/features/
+data/m2_packed/*
+!data/m2_packed/meta.json
+data/cmudict.dict
+data/prep_state.json
+*.bin
+*.npy
+*.npz
+*.jsonl
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
