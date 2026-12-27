@@ -23,7 +23,7 @@ python -m venv .venv
 Get the `v1.0` checkpoints from Hugging Face:
 
 ```powershell
-hf download Bansal123/nirvox-tts --local-dir .
+hf download Bansal123/nirvox-tts --include "checkpoints/*" --local-dir .
 ```
 
 Or from [Releases](https://github.com/Banshal-Yadav/nirvox-tts/releases):
