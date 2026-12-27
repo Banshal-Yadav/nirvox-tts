@@ -1,11 +1,13 @@
 from pathlib import Path
 
-DATA_DIR = Path("data")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = ROOT_DIR / "data"
 WAV_DIR = DATA_DIR / "wav24k"
 FEAT_DIR = DATA_DIR / "features"
 META_PATH = DATA_DIR / "metadata.jsonl"
 STATS_PATH = DATA_DIR / "stats.json"
-CKPT_DIR = Path("checkpoints/vocoder")
+CKPT_DIR = ROOT_DIR / "checkpoints" / "vocoder"
 
 # Locked audio & framing spec (shared by all milestones + custom runtime)
 SR = 24000

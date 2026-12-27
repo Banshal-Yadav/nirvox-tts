@@ -37,7 +37,7 @@ import soundfile as sf
 import torch
 
 import infer
-from config import SR
+from nirvox.config import SR
 
 try:
     import winsound

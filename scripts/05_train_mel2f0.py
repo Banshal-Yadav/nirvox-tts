@@ -1,6 +1,6 @@
 """Train the Mel2F0 bridge (Milestone 2a) on the packed memmap cache.
 
-CPU-only verification:  python 05_train_mel2f0.py --device cpu --steps 2 --max-frames 2048 --no-save
+CPU-only verification:  python scripts/05_train_mel2f0.py --device cpu --steps 2 --max-frames 2048 --no-save
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
@@ -22,7 +22,7 @@ import torch
 import torch.nn.functional as F
 from torch.optim.lr_scheduler import CosineAnnealingLR
 
-from mel2f0 import Mel2F0
+from nirvox.mel2f0 import Mel2F0
 
 PACK_DIR = ROOT / "data" / "m2_packed"
 PHONEMES_PATH = ROOT / "data" / "phonemes.jsonl"

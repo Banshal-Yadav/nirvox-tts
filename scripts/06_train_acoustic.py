@@ -1,7 +1,7 @@
 """Train the Milestone 2b Middle-Looped Flow-Matching Acoustic Model.
 
-Smoke test (no checkpoint writes):  python 06_train_acoustic.py --steps 10 --max-frames 4096 --grad-accum 2 --no-save
-Full run:                          python 06_train_acoustic.py --steps 100000 --auto-resume
+Smoke test (no checkpoint writes):  python scripts/06_train_acoustic.py --steps 10 --max-frames 4096 --grad-accum 2 --no-save
+Full run:                          python scripts/06_train_acoustic.py --steps 100000 --auto-resume
 """
 
 from __future__ import annotations
@@ -16,22 +16,22 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import soundfile as sf
 import torch
 
-from acoustic import (
+from nirvox.acoustic import (
     N_MELS,
     AcousticModel,
     masked_l1,
     mas_batch,
 )
-from g2p import encode as g2p_encode
-from mel2f0 import Mel2F0
-from vocoder import WavehaxGenerator
+from nirvox.g2p import encode as g2p_encode
+from nirvox.mel2f0 import Mel2F0
+from nirvox.vocoder import WavehaxGenerator
 
 PACK_DIR = ROOT / "data" / "m2_packed"
 PHONEMES_PATH = ROOT / "data" / "phonemes.jsonl"

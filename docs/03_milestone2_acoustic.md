@@ -17,7 +17,7 @@ Verified directly from `acoustic.param_breakdown()`, `Mel2F0`, `WavehaxGenerator
 
 Future INT4 g64 quantization (not yet run) estimates ~8.9 MB for the acoustic model (~10.7 MB total with FP16 bridges).
 
-## 2. Dataset Prep & Phoneme Decisions (`04_prepare_phonemes.py`, `g2p.py`)
+## 2. Dataset Prep & Phoneme Decisions (`scripts/04_prepare_phonemes.py`, `nirvox/g2p.py`)
 
 Audit of 33,714 rows in `data/metadata.jsonl` (`train`: 33,514 / `val`: 200; `conv`: 22,497 / `read`: 11,217; 30.6 h):
 
@@ -29,15 +29,15 @@ Audit of 33,714 rows in `data/metadata.jsonl` (`train`: 33,514 / `val`: 200; `co
 
 ## 3. Sub-Milestone 2a: `Mel2F0` Bridge (Locked)
 
-- **Architecture (`mel2f0.py`):** `Conv1d(80, 112, k=5)` -> 4 `ConvNeXtBlock1d` (`C=112, hidden=224, k=7`, dilations `(1, 2, 4, 1)`, LayerNorm, GELU, LayerScale `0.25`) -> `Conv1d(112, 2, 1)` outputting `[log_f0_norm, uv_logit]`.
-- **Training (`05_train_mel2f0.py`):** 15,000 steps (14m33s, RTX 4050, peak VRAM 191 MB alloc), voiced L1 on normalized `log_f0` + delta L1 (`0.5`) + UV BCE (`0.5`), Gaussian mel noise + avg-pool smoothing augmentation for exposure-bias tolerance.
+- **Architecture (`nirvox/mel2f0.py`):** `Conv1d(80, 112, k=5)` -> 4 `ConvNeXtBlock1d` (`C=112, hidden=224, k=7`, dilations `(1, 2, 4, 1)`, LayerNorm, GELU, LayerScale `0.25`) -> `Conv1d(112, 2, 1)` outputting `[log_f0_norm, uv_logit]`.
+- **Training (`scripts/05_train_mel2f0.py`):** 15,000 steps (14m33s, RTX 4050, peak VRAM 191 MB alloc), voiced L1 on normalized `log_f0` + delta L1 (`0.5`) + UV BCE (`0.5`), Gaussian mel noise + avg-pool smoothing augmentation for exposure-bias tolerance.
 - **Validation (step 15,000):** `val_f0_mae_hz = 5.93`, `val_f0_rmse_hz = 26.26`, `val_log_f0_l1 = 0.0904`, `val_uv_acc = 0.9486`, `val_uv_f1 = 0.9666`. Full-val voiced MAE (196 clips, FP32): `4.73 Hz`; smoothed-mel drift (`0.8*mel + 0.2*avg_pool1d(3)`): `+0.04 Hz`.
 - **Gate test (5 unseen val clips, frozen M1 Wavehax):** mean `mel_l1` delta `+0.0058` vs GT F0 (`0.2215 -> 0.2273`; worst clip whisper `+0.0231`). CPU latency: `12–16 ms/clip` (FP32).
 - **Frozen artifact:** `checkpoints/mel2f0/frozen_m2a_mel2f0_fp16.pt` (`516,946` B, SHA256 `196BC39722BB9AB81F3C0EFC56F400439FCF15F372B56FDDF5CF919786407C39`).
 
 ## 4. Sub-Milestone 2b: Middle-Looped `AcousticModel` (Locked)
 
-### Architecture (`acoustic.py`)
+### Architecture (`nirvox/acoustic.py`)
 - **Text encoder:** `phoneme_emb(77, 192) + emph_emb(2, 192) + cond_enc_proj(112, 192)` -> 2x masked `Conv1d(192, 192, k=3)` pre-net -> 6 Pre-LN RoPE Transformer blocks (`d=192, 3 heads, ffn=576`) -> `h_text [B,L,192]`, `mu_x [B,L,80]`, `h_dec [B,L,384]`.
 - **Alignment:** Vectorized NumPy Glow-TTS Monotonic Alignment Search (`mas_batch`) on detached FP32 `mu_x` vs `mel`.
 - **Hybrid duration predictor:** Receives detached `h_text`. Deterministic head (`2 x Conv1d(192,192,k=3) -> 1`, MSE on `log(dur)`) + 3-block FM residual head predicting `delta = clamp(log_dur_gt - log_dur_det.detach(), -2, 2)` (4 Euler steps at inference).
@@ -52,7 +52,7 @@ Audit of 33,714 rows in `data/metadata.jsonl` (`train`: 33,514 / `val`: 200; `co
 - 4 shared core blocks save **`5,933,568` params** (`11.87 MB` BF16 / **`26.3%`** of the acoustic model; unshared total would be `22,544,962` params).
 - **CPU loop ablation (`L=2` vs `L=1`):** pass 2 improved `18/20` validation clips, cutting normalized mel L1 by `-0.030` with `~20%` CFG velocity delta between passes.
 
-### Training (`06_train_acoustic.py`)
+### Training (`scripts/06_train_acoustic.py`)
 - 100,000 optimizer steps (`max_frames=4096`, `grad_accum=2`, `lr=5e-4` cosine to `1e-5`, `warmup=2000`, `wd=1e-2`, grad clip `1.0`, EMA decay `0.999`, BF16 autocast).
 - Total runtime: `34,899.4 s` (~9.7 h) on RTX 4050 (`~1.80 GB` peak reserved VRAM).
 - Loss weights: `cfm + 1.0 * prior + 1.0 * dur_det + 0.5 * dur_fm`.

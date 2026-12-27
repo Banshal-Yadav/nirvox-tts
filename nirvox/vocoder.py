@@ -4,7 +4,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.nn.utils.parametrizations import weight_norm
 
-from config import (
+from nirvox.config import (
     SR,
     N_MELS,
     HOP_LENGTH,

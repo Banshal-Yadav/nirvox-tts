@@ -12,8 +12,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-CMUDICT_PATH = ROOT / "data" / "cmudict.dict"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+CMUDICT_PATH = ROOT_DIR / "data" / "cmudict.dict"
 
 # --------------------------------------------------------------------------- phones
 VOWELS = (

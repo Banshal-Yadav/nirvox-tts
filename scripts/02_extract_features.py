@@ -1,5 +1,10 @@
 import json
 import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 import soundfile as sf
 import torch
@@ -8,7 +13,7 @@ import torchaudio
 from torchfcpe import spawn_bundled_infer_model
 from tqdm import tqdm
 
-from config import (
+from nirvox.config import (
     FEAT_DIR,
     FMAX,
     FMIN,

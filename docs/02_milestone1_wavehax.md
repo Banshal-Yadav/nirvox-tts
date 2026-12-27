@@ -4,7 +4,7 @@
 
 Standalone implementation of single-stream `Wavehax` (`wavehax.v1` from `chomeyama/wavehax`) paired with the UnivNet `MultiResolutionMultiPeriodDiscriminator`, adapted to 24 kHz / 80-mel / `hop=256` features.
 
-### Generator (`WavehaxGenerator` in `vocoder.py`)
+### Generator (`WavehaxGenerator` in `nirvox/vocoder.py`)
 - **Parameters:** `653,979` (`1.33 MB` decimal / `1.27 MiB` FP16; checkpoint file `1,330,165` B).
   - Breakdown: `prior_proj` `462,600` + `cond_proj` `144,177` + 8 `ConvNeXtBlock2d` `46,848` + input/output proj & norm `354`.
 - **Inputs:** Normalized 80-bin `mel` `[B, 80, T]` and raw `f0` in Hz `[B, T]` (`0.0` on unvoiced frames).
@@ -26,7 +26,7 @@ Standalone implementation of single-stream `Wavehax` (`wavehax.v1` from `chomeya
 - **MRD:** Resolutions `(1024, 256, 1024)`, `(2048, 512, 2048)`, `(512, 128, 512)`, `center=True` FP32 magnitude STFT, `32` channels, 6 conv layers, `weight_norm`, `LeakyReLU(0.1)` (18 feature maps).
 - **Total:** 8 sub-discriminators, 43 feature maps. `forward_single()` avoids holding real activations during the G step.
 
-## 2. Training Config (`03_train_vocoder.py`, `run_m1.ps1`)
+## 2. Training Config (`scripts/03_train_vocoder.py`, `scripts/run_m1.ps1`)
 
 - **Batch / crop:** `batch_size=16`, `SEG_FRAMES=32` (8,192 samples).
 - **Precision:** `BF16` autocast with FP32 STFT/iSTFT, FP32 mel loss, and FP32 `LayerNorm2d` stats.

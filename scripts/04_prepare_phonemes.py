@@ -13,13 +13,13 @@ import statistics
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import torch
 
-import g2p
-from config import FEAT_DIR, META_PATH
+from nirvox import g2p
+from nirvox.config import FEAT_DIR, META_PATH
 
 VOCAB_PATH = ROOT / "data" / "vocab.json"
 PHONEMES_PATH = ROOT / "data" / "phonemes.jsonl"

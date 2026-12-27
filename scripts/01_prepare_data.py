@@ -4,8 +4,12 @@ import json
 import math
 import os
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -13,7 +17,7 @@ import soundfile as sf
 from huggingface_hub import HfApi, hf_hub_download
 from scipy.signal import resample_poly
 
-from config import (
+from nirvox.config import (
     DATA_DIR,
     DROP_STYLES,
     HOP_LENGTH,

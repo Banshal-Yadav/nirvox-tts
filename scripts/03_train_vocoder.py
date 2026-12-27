@@ -3,7 +3,12 @@ import json
 import os
 import random
 import shutil
+import sys
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 import soundfile as sf
 import torch
@@ -12,7 +17,7 @@ import torchaudio
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import DataLoader, Dataset
 
-from config import (
+from nirvox.config import (
     CKPT_DIR,
     FEAT_DIR,
     FMAX,
@@ -27,7 +32,7 @@ from config import (
     STFT_PAD,
     WIN_LENGTH,
 )
-from vocoder import MultiResolutionMultiPeriodDiscriminator, WavehaxGenerator
+from nirvox.vocoder import MultiResolutionMultiPeriodDiscriminator, WavehaxGenerator
 
 
 class VocoderDataset(Dataset):

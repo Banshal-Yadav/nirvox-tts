@@ -8,10 +8,10 @@ rates only after all 16 votes are locked.
 Strictly read-only on checkpoints/acoustic/. Outputs WAVs + sidecar to --out-dir (default: eval_ab).
 
 Examples:
-  python ab_eval.py --help
-  python ab_eval.py --dry-run
-  python ab_eval.py --device cpu --seed 42
-  python ab_eval.py --ckpt-a checkpoints/acoustic/best_acoustic_ema_bf16.pt \
+  python scripts/ab_eval.py --help
+  python scripts/ab_eval.py --dry-run
+  python scripts/ab_eval.py --device cpu --seed 42
+  python scripts/ab_eval.py --ckpt-a checkpoints/acoustic/best_acoustic_ema_bf16.pt \
                     --ckpt-b checkpoints/acoustic/latest.pt --device cuda --seed 42
 """
 
@@ -34,15 +34,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import soundfile as sf
 import torch
 
 import infer
-from config import SR
-from g2p import encode as g2p_encode
+from nirvox.config import SR
+from nirvox.g2p import encode as g2p_encode
 
 DEFAULT_CKPT_A = "checkpoints/acoustic/best_acoustic_ema_bf16.pt"
 DEFAULT_CKPT_B = "checkpoints/acoustic/latest.pt"

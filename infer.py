@@ -36,11 +36,11 @@ import numpy as np
 import soundfile as sf
 import torch
 
-from acoustic import AcousticModel
-from config import SR
-from g2p import encode as g2p_encode
-from mel2f0 import Mel2F0
-from vocoder import WavehaxGenerator
+from nirvox.acoustic import AcousticModel
+from nirvox.config import SR
+from nirvox.g2p import encode as g2p_encode
+from nirvox.mel2f0 import Mel2F0
+from nirvox.vocoder import WavehaxGenerator
 
 VOCAB_PATH = ROOT / "data" / "vocab.json"
 STATS_PATH = ROOT / "data" / "stats.json"

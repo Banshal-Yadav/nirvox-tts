@@ -14,7 +14,7 @@ Grounded in a read-only audit run against `best_acoustic_ema_bf16.pt` (step `67,
   - `src=0 (read)`: `11,209` rows (`11,156` train / `53` val, `9.98 h`), `||src_emb[0]|| = 2.6281`.
   - `src=1 (conv)`: `22,497` rows (`22,354` train / `143` val, `20.63 h`), `||src_emb[1]|| = 2.3601`.
   - `cos(read, conv) = -0.1117`, `||diff|| = 3.7232`.
-  - `infer.py` and `06_train_acoustic.py` sampling both hardcode `src=0 (read)` despite `conv` being 66.7% of the dataset.
+  - `infer.py` and `scripts/06_train_acoustic.py` sampling both hardcode `src=0 (read)` despite `conv` being 66.7% of the dataset.
 - **Speaking rate & internal pauses (`rel_db < -30 dB` vs utterance `p90` AND `uv == 0`, runs `>= 5f / 53 ms`):**
   - `conv` is faster overall (`8.04` vs `9.02` frames/tok; `13.37` vs `11.21` tok/s; active frames/phone `9.97` vs `11.08`).
   - Across the 7 overlapping styles (`>= 100` rows in both), `conv` is faster in 5/7 (`laughing 0.85x`, `confused 0.91x`, `enunciated 0.91x`, `happy 0.93x`, `whisper 0.93x`) and slightly slower in `default (1.05x)` and `sad (1.05x)`.

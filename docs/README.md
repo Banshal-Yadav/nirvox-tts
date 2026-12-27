@@ -38,7 +38,7 @@ The pipeline separates acoustic synthesis from pitch estimation and waveform gen
 - **Dataset:** Expresso (~30.6 h), 4 speakers (`ex01`–`ex04`), `read` + `conv`.
 - **Raw manifest:** `data/metadata.jsonl` — 33,714 clips (`train`: 33,514, `val`: 200), duration bounds `1.0–12.0 s`.
 - **M2 phoneme manifest:** `data/phonemes.jsonl` — 33,706 clips after dropping 8 `longform` rows (`10,332,403` packed frames in `data/m2_packed/`).
-- **Audio & mel grid (`config.py`):** `SR=24000`, `N_FFT=1024`, `WIN_LENGTH=1024`, `HOP_LENGTH=256` (10.667 ms/frame), `STFT_PAD=384` (reflect pad, `center=False`), `N_MELS=80`, `FMIN=0`, `FMAX=12000`.
+- **Audio & mel grid (`nirvox/config.py`):** `SR=24000`, `N_FFT=1024`, `WIN_LENGTH=1024`, `HOP_LENGTH=256` (10.667 ms/frame), `STFT_PAD=384` (reflect pad, `center=False`), `N_MELS=80`, `FMIN=0`, `FMAX=12000`.
 - **Mel extraction:** torchaudio slaney filterbank, magnitude STFT, `log(clamp(mel, min=1e-5))`.
 - **Normalization (`data/stats.json`):** per-bin `mel_mean`/`mel_std`, applied as `(mel - mel_mean) / mel_std`. Pitch stats: `log_f0_mean = 5.2336`, `log_f0_std = 0.3957`.
 - **Per-clip features (`data/features/*.pt`):** `mel` (`float16 [80, T]`), `f0` (`float32 [T]`, Hz, `0.0` unvoiced), `uv` (`float16 [T]`), `energy` (`float16 [T]`).
