@@ -2,6 +2,8 @@
 
 17.5M-param non-autoregressive English TTS trained from scratch on Expresso (30.6 h, 4 speakers) on a single RTX 4050 (6 GB).
 
+**Live demo:** https://huggingface.co/spaces/Bansal123/nirvox-tts
+
 - **Acoustic** (`16.61M`, `33.30 MB` BF16): Phoneme DiT (OT-CFM), 2 entry + 4 core x 2 loops + 2 exit (depth 12 from 8 blocks; saves 5.93M params / 26.3%).
 - **Mel2F0** (`0.25M`, `0.52 MB` FP16): 1D ConvNeXt mel-to-F0/UV bridge.
 - **Wavehax** (`0.65M`, `1.33 MB` FP16): 2D ConvNeXt 24 kHz vocoder.
