@@ -24,7 +24,6 @@ data/wav24k/
 data/features/
 data/m2_packed/*
 !data/m2_packed/meta.json
-data/cmudict.dict
 data/prep_state.json
 *.bin
 *.npy
